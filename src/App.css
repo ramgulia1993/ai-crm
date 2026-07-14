@@ -1,38 +1,208 @@
-.App {
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #f2f7ff 0%, #eef7f1 100%);
+  color: #15304a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.hero-card,
+.panel {
+  background: #ffffff;
+  border: 1px solid #dfe9f5;
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(21, 48, 74, 0.08);
+}
+
+.hero-card {
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  color: #4e7fbf;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+.hero-copy {
+  margin: 8px 0 0;
+  max-width: 620px;
+  color: #5b6b7a;
+}
+
+.hero-badge {
+  background: #eaf5ff;
+  color: #2364aa;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-weight: 600;
+  min-width: 240px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.panel {
+  padding: 24px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.toggle-group {
+  display: flex;
+  gap: 8px;
+}
+
+.chip {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: #f2f6fb;
+  color: #45617a;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.chip.active {
+  background: #1e5c9f;
+  color: #fff;
+}
+
+.form-stack,
+.chat-panel {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #35516d;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid #d0dce8;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  color: #15304a;
+  background: #fcfdff;
+}
+
+.primary-button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, #1e5c9f 0%, #3f8fe0 100%);
   color: white;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+.chat-history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 320px;
+  overflow: auto;
+  padding-right: 4px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.bubble {
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: #f5f9ff;
+}
+
+.bubble.assistant {
+  background: #ecf8f0;
+}
+
+.bubble p {
+  margin: 6px 0 0;
+  color: #4b5f6e;
+}
+
+.activity-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity-card {
+  border: 1px solid #e6eef7;
+  border-radius: 14px;
+  padding: 12px;
+  background: #fbfdff;
+}
+
+.materials-placeholder {
+  border: 1px dashed #e3edf7;
+  border-radius: 10px;
+  padding: 10px;
+  color: #8aa3bf;
+  background: #fcfdff;
+}
+
+.activity-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.activity-card p,
+.activity-card small {
+  margin: 0;
+  color: #5c6b76;
+}
+
+@media (max-width: 900px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
+
+  .hero-card {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
