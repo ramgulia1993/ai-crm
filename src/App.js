@@ -220,8 +220,8 @@ function App() {
   return (
     <div className="app-shell">
        {/* <Testcase getdata={getdata}/> */}
-       <Grid/>
-      {/* <header className="hero-card">
+       {/* <Grid/> */}
+      <header className="hero-card">
        
         <div>
           <p className="eyebrow">AI-first CRM • HCP module</p>
@@ -395,7 +395,7 @@ function App() {
             </ul>
           </div>
         </aside>
-      </section> */}
+      </section>
     </div>
   );
 }

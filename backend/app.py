@@ -131,10 +131,14 @@ def _parse_prompt_to_form(prompt: str) -> dict:
 
     form: dict[str, object] = {}
 
-    # HCP name: look for 'Dr. <Name>' or 'Dr <Name>'
-    m = re.search(r"Dr\.?\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)", prompt)
+    # HCP name: look for explicit corrections or a doctor name mention.
+    m = re.search(r"(?:name|hcp)(?:\s+was|\s+is|\s+was\s+actually|\s+is\s+actually)?\s+(?:Dr\.?\s+)?([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)", prompt, re.IGNORECASE)
     if m:
         form['hcpName'] = f"Dr. {m.group(1)}"
+    else:
+        m = re.search(r"Dr\.?\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)", prompt)
+        if m:
+            form['hcpName'] = f"Dr. {m.group(1)}"
 
     # topic: look for 'discussed X' or 'about X'
     m2 = re.search(r"discussed\s+([\w\s\-\,]+?)(?:\.|,| and |$)", prompt, re.IGNORECASE)
@@ -146,7 +150,10 @@ def _parse_prompt_to_form(prompt: str) -> dict:
             form['topic'] = m3.group(1).strip()
 
     # sentiment/outcome
-    if re.search(r"\bpositive\b|\binterested\b|\bpositively\b", prompt, re.IGNORECASE):
+    explicit_outcome = re.search(r"(?:sentiment|outcome)\s+was\s+(positive|negative|neutral)", prompt, re.IGNORECASE)
+    if explicit_outcome:
+        form['outcome'] = _map_sentiment_to_outcome(explicit_outcome.group(1))
+    elif re.search(r"\bpositive\b|\binterested\b|\bpositively\b", prompt, re.IGNORECASE):
         form['outcome'] = _map_sentiment_to_outcome('positive')
     elif re.search(r"\bnegative\b|\bobjection\b|\bobjected\b", prompt, re.IGNORECASE):
         form['outcome'] = _map_sentiment_to_outcome('negative')
