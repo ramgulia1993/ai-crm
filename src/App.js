@@ -1,12 +1,17 @@
 import { useMemo, useState } from 'react';
 import './App.css';
+import './components/Testcase.jsx';
+import Testcase from './components/Testcase.jsx';
+import Grid from './components/Grid.jsx';
 
 const API_CANDIDATES = [
   process.env.REACT_APP_API_BASE_URL,
   'http://127.0.0.1:8000',
   'http://127.0.0.1:8001',
 ].filter(Boolean);
-
+function getdata(x){
+console.log(x)
+}
 async function getApiBaseUrl() {
   if (typeof window === 'undefined' || window.location.hostname === 'localhost') {
     return API_CANDIDATES[0] || 'http://127.0.0.1:8000';
@@ -70,9 +75,12 @@ function App() {
 
   const parsePromptToForm = (prompt) => {
     const result = {};
+
+    const correctionDoctor = prompt.match(/(?:it\s+was|actually|was\s+actually)\s+(?:Dr\.?\s+)?([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)/i);
+    const explicitDoctor = prompt.match(/(?:name|hcp)(?:\s+was|\s+is|\s+was\s+actually|\s+is\s+actually)?\s+(?:not\s+)?(?:Dr\.?\s+)?([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)/i);
     const doctorMatches = Array.from(prompt.matchAll(/Dr\.?\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)/g));
-    const dr = doctorMatches.at(-1);
-    if (dr) result.hcpName = `Dr. ${dr[1]}`;
+    const dr = correctionDoctor?.[1] || explicitDoctor?.[1] || doctorMatches.at(-1)?.[1];
+    if (dr) result.hcpName = `Dr. ${dr}`;
 
     const discussed = prompt.match(/discussed\s+([\w\s\-\,]+?)(?:\.|,| and |$)/i);
     if (discussed) {
@@ -82,7 +90,10 @@ function App() {
       if (about) result.topic = about[1].trim();
     }
 
-    if (/\bpositive\b|\binterested\b|\bpositively\b/i.test(prompt)) {
+    const explicitSentiment = prompt.match(/(?:sentiment|outcome)\s+was\s+(positive|negative|neutral)/i);
+    if (explicitSentiment) {
+      result.outcome = explicitSentiment[1].toLowerCase() === 'negative' ? 'Objection raised' : 'Positive interest';
+    } else if (/\bpositive\b|\binterested\b|\bpositively\b/i.test(prompt)) {
       result.outcome = 'Positive interest';
     } else if (/\bnegative\b|\bobjection\b|\bobjected\b/i.test(prompt)) {
       result.outcome = 'Objection raised';
@@ -208,7 +219,10 @@ function App() {
 
   return (
     <div className="app-shell">
-      <header className="hero-card">
+       {/* <Testcase getdata={getdata}/> */}
+       <Grid/>
+      {/* <header className="hero-card">
+       
         <div>
           <p className="eyebrow">AI-first CRM • HCP module</p>
           <h1>HCP Interaction Log</h1>
@@ -381,7 +395,7 @@ function App() {
             </ul>
           </div>
         </aside>
-      </section>
+      </section> */}
     </div>
   );
 }

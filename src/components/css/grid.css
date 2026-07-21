@@ -1,0 +1,17 @@
+.grid-row{
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+}
+.grid-item{
+    height: 100px;
+    width: 100px;
+    border: 1px solid #ccc;
+}
+.align{
+    width: 100%;
+    height: 100%;
+    border: 1px solid #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

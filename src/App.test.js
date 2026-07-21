@@ -46,3 +46,28 @@ test('fills the form from the prompt even when the agent response omits explicit
   expect(await screen.findByDisplayValue(/Dr\. Sofia Patel/i)).toBeInTheDocument();
   expect(screen.getByLabelText(/Topic/i)).toHaveValue('access support');
 });
+
+test('updates only the corrected fields when a follow-up edit is sent', async () => {
+  global.fetch.mockResolvedValue({
+    ok: true,
+    json: async () => ({ messages: ['Handled the prompt'] }),
+  });
+
+  render(<App />);
+  userEvent.click(screen.getByRole('button', { name: /chat/i }));
+  const chat = screen.getByLabelText(/Chat composer/i);
+
+  userEvent.type(chat, 'Met Dr. Maya Chen and discussed Product X efficiency. The sentiment was positive.');
+  userEvent.click(screen.getByRole('button', { name: /send to agent/i }));
+
+  expect(await screen.findByDisplayValue(/Dr\. Maya Chen/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/Topic/i)).toHaveValue('Product X efficiency');
+  expect(screen.getByLabelText(/Outcome/i)).toHaveValue('Positive interest');
+
+  userEvent.type(chat, 'Sorry, the name was actually Dr. John and the sentiment was negative.');
+  userEvent.click(screen.getByRole('button', { name: /send to agent/i }));
+
+  expect(await screen.findByDisplayValue(/Dr\. John/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/Topic/i)).toHaveValue('Product X efficiency');
+  expect(screen.getByLabelText(/Outcome/i)).toHaveValue('Objection raised');
+});
